@@ -1,5 +1,5 @@
-# Yuiko Interactive
+# Classroom Interactive
 
-Public static HTML activities for Yuiko English lesson slides.
+Public static HTML activities for lesson slides.
 
-Generated/exported from the private `yuiko-exam` teaching-materials repo.
+Generated/exported from a private teaching-materials repository.
