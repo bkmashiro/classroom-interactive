@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>V3 Speaking Timer</title>
+  <style>
+    :root { --accent:#2E5EAA; --accent2:#4A90D9; --ok:#10B981; --warn:#F59E0B; --muted:#6B7280; }
+    body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue","Noto Sans JP",sans-serif; background:#f8fafc; color:#1f2937; }
+    main { max-width:1000px; margin:0 auto; padding:32px; text-align:center; }
+    h1 { color:var(--accent); font-size:42px; margin:0 0 8px; }
+    .topic { background:white; border:2px solid #d1d5db; border-radius:20px; padding:22px; margin:24px 0; font-size:30px; box-shadow:0 12px 30px rgba(31,41,55,.08); }
+    .timer { font-size:120px; font-weight:900; color:var(--warn); margin:18px 0; }
+    button { border:0; border-radius:14px; padding:14px 24px; margin:8px; font-size:22px; font-weight:800; cursor:pointer; }
+    .start { background:#dcfce7; color:#166534; }
+    .reset { background:#fee2e2; color:#991b1b; }
+    .chips { display:flex; flex-wrap:wrap; gap:12px; justify-content:center; margin-top:20px; }
+    .chip { padding:10px 16px; border-radius:999px; border:2px solid var(--accent2); background:white; color:var(--accent); font-size:22px; font-weight:700; }
+    .note { color:var(--muted); font-size:20px; margin-top:14px; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>20-second Speaking</h1>
+    <div class="topic">Topic: Should students use AI tools for studying?</div>
+    <div class="timer" id="timer">20</div>
+    <button class="start" id="start">Start</button>
+    <button class="reset" id="reset">Reset</button>
+    <div class="chips">
+      <span class="chip">I think...</span>
+      <span class="chip">One reason is...</span>
+      <span class="chip">For example...</span>
+      <span class="chip">However...</span>
+    </div>
+    <div class="note">3文だけでもOK。止まらず最後まで話す。</div>
+  </main>
+  <script>
+    let total = 20, left = total, handle = null;
+    const timer = document.getElementById('timer');
+    function paint() { timer.textContent = left; timer.style.color = left <= 5 ? '#EF4444' : '#F59E0B'; }
+    document.getElementById('start').onclick = () => {
+      if (handle) return;
+      handle = setInterval(() => { left--; paint(); if (left <= 0) { clearInterval(handle); handle=null; } }, 1000);
+    };
+    document.getElementById('reset').onclick = () => { clearInterval(handle); handle=null; left=total; paint(); };
+    paint();
+  </script>
+</body>
+</html>

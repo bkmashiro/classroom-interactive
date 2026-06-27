@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>V3 Sentence Builder</title>
+  <style>
+    :root { --accent:#2E5EAA; --accent2:#4A90D9; --ok:#10B981; --warn:#F59E0B; --muted:#6B7280; --line:#D1D5DB; }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", "Noto Sans JP", sans-serif; background: #f7fafc; color: #1f2937; }
+    main { max-width: 1120px; margin: 0 auto; padding: 28px; }
+    h1 { color: var(--accent); margin: 0 0 8px; font-size: 36px; }
+    .sub { color: var(--muted); margin-bottom: 20px; }
+    .panel { background: white; border: 2px solid var(--line); border-radius: 18px; padding: 20px; box-shadow: 0 12px 30px rgba(31,41,55,.08); }
+    .chips { display: flex; flex-wrap: wrap; gap: 12px; margin: 16px 0; }
+    button.chip { border: 2px solid var(--accent2); background: #eef6ff; color: var(--accent); border-radius: 999px; padding: 12px 18px; font-size: 22px; font-weight: 700; cursor: pointer; }
+    button.chip:active { transform: scale(.98); }
+    .sentence { min-height: 78px; border: 3px dashed var(--accent2); border-radius: 14px; padding: 16px; font-size: 28px; background: #fbfdff; }
+    .controls { display:flex; gap: 12px; margin-top: 16px; flex-wrap: wrap; }
+    .controls button { border: 0; border-radius: 12px; padding: 12px 18px; font-size: 18px; font-weight: 700; cursor:pointer; }
+    .reset { background:#fee2e2; color:#991b1b; }
+    .undo { background:#fef3c7; color:#92400e; }
+    .model { background:#dcfce7; color:#166534; }
+    .hint { margin-top: 16px; color: var(--muted); font-size: 18px; }
+    .modelbox { display:none; margin-top: 16px; padding: 16px; border-radius: 14px; border: 2px solid var(--ok); background:#ecfdf5; font-size: 24px; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Sentence Builder</h1>
+    <div class="sub">Click chunks to build one natural sentence. 完璧じゃなくてOK。</div>
+    <section class="panel">
+      <strong>Topic: AI as a helper</strong>
+      <div class="chips" id="chips"></div>
+      <div class="sentence" id="sentence" aria-live="polite">Your sentence appears here...</div>
+      <div class="controls">
+        <button class="undo" id="undo">Undo</button>
+        <button class="reset" id="reset">Reset</button>
+        <button class="model" id="model">Show model</button>
+      </div>
+      <div class="modelbox" id="modelbox">I think AI is useful because it can help students by correcting grammar, but we should not depend on it too much.</div>
+      <div class="hint">Try to include: opinion + reason + one caution.</div>
+    </section>
+  </main>
+  <script>
+    const chunks = ["I think", "AI", "is useful", "because", "it can help", "students", "people", "doctors", "by", "correcting grammar", "suggesting recipes", "checking information", "but", "we should", "not depend on it too much"];
+    const selected = [];
+    const chips = document.getElementById('chips');
+    const sentence = document.getElementById('sentence');
+    function render() { sentence.textContent = selected.length ? selected.join(' ') + '.' : 'Your sentence appears here...'; }
+    chunks.forEach(text => {
+      const b = document.createElement('button');
+      b.className = 'chip'; b.textContent = text;
+      b.onclick = () => { selected.push(text); render(); };
+      chips.appendChild(b);
+    });
+    document.getElementById('undo').onclick = () => { selected.pop(); render(); };
+    document.getElementById('reset').onclick = () => { selected.length = 0; render(); document.getElementById('modelbox').style.display='none'; };
+    document.getElementById('model').onclick = () => { document.getElementById('modelbox').style.display='block'; };
+  </script>
+</body>
+</html>
